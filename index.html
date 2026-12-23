@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbourside Grill & Takeout — Pictou County, NS</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --accent: #fef2f2;
+      --border: #e7e5e4;
+      --banner-bg: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Demo Banner */
+    .demo-banner {
+      background-color: var(--banner-bg);
+      color: #f9fafb;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #374151;
+    }
+
+    .demo-banner a {
+      color: #60a5fa;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    .demo-banner a:hover {
+      color: #93c5fd;
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0 36px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+
+    /* CTA Buttons */
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 480px) {
+      .cta-group {
+        flex-direction: row;
+        max-width: 460px;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: #f5f5f4;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: #e7e5e4;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    /* Menu Cards */
+    .menu-category {
+      margin-bottom: 28px;
+    }
+
+    .menu-category:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .item-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .item-price {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* Hours & Location Box */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 540px) {
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .info-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hours-list {
+      list-style: none;
+      font-size: 0.95rem;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .hours-list li:last-child {
+      border-bottom: none;
+    }
+
+    .address-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .text-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 20px 40px;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    footer a {
+      color: var(--text);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Demo Banner -->
+  <div class="demo-banner">
+    Sample Restaurant Website — Demo by <a href="https://speedsites.github.io/speedsites/">SpeedSites</a>
+  </div>
+
+  <!-- Hero Section -->
+  <header>
+    <div class="container">
+      <span class="badge">Fresh Burgers • Seafood • Takeout</span>
+      <h1>Harbourside Grill &amp; Takeout</h1>
+      <p class="subtitle">Hot, made-to-order East Coast comfort food in the heart of Pictou County. Call ahead for fast pickup.</p>
+      <div class="cta-group">
+        <a href="tel:9025550148" class="btn btn-primary">📞 Call to Order (902) 555-0148</a>
+        <a href="#menu" class="btn btn-secondary">View Menu ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Menu Section -->
+    <section id="menu">
+      <h2>Takeout Menu</h2>
+      <p class="section-desc">All burgers &amp; baskets are served with hand-cut Nova Scotia fries.</p>
+
+      <div class="menu-category">
+        <div class="category-title">House Burgers &amp; Sandwiches</div>
+        <div class="menu-list">
+          <div class="menu-item">
+            <div>
+              <div class="item-name">The Harbourside Smash Burger</div>
+              <div class="item-desc">Double local beef patties, aged cheddar, crispy bacon, pickles, and house burger sauce on a toasted brioche bun.</div>
+            </div>
+            <div class="item-price">$16.50</div>
+          </div>
+
+          <div class="menu-item">
+            <div>
+              <div class="item-name">Crispy Buttermilk Chicken Sandwich</div>
+              <div class="item-desc">Hand-breaded chicken breast, creamy coleslaw, dill pickles, and honey mustard mayo.</div>
+            </div>
+            <div class="item-price">$15.75</div>
+          </div>
+
+          <div class="menu-item">
+            <div>
+              <div class="item-name">East Coast Donair</div>
+              <div class="item-desc">Spiced beef shaved fresh, diced tomatoes, white onions, and sweet garlic sauce wrapped in warm pita.</div>
+            </div>
+            <div class="item-price">$13.50</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <div class="category-title">Seafood &amp; Favourites</div>
+        <div class="menu-list">
+          <div class="menu-item">
+            <div>
+              <div class="item-name">2-Piece Beer-Battered Haddock</div>
+              <div class="item-desc">Fresh Atlantic haddock fried golden brown, served with fries, house tartar sauce, and lemon.</div>
+            </div>
+            <div class="item-price">$18.95</div>
+          </div>
+
+          <div class="menu-item">
+            <div>
+              <div class="item-name">Pictou County Style Pizza (12")</div>
+              <div class="item-desc">Classic brown sauce, brothers pepperoni, mushrooms, and thick mozzarella cheese.</div>
+            </div>
+            <div class="item-price">$19.50</div>
+          </div>
+
+          <div class="menu-item">
+            <div>
+              <div class="item-name">Loaded Gravy &amp; Cheese Poutine</div>
+              <div class="item-desc">Hand-cut fries topped with real cheese curds and rich house-made beef gravy.</div>
+            </div>
+            <div class="item-price">$11.25</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hours & Location Section -->
+    <section id="location">
+      <h2>Hours &amp; Location</h2>
+      <p class="section-desc">Dine-in seating available or grab quick curbside pickup.</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Opening Hours</h3>
+          <ul class="hours-list">
+            <li><span>Mon – Tue</span> <strong>Closed</strong></li>
+            <li><span>Wed – Thu</span> <strong>11:30 AM – 8:00 PM</strong></li>
+            <li><span>Fri – Sat</span> <strong>11:30 AM – 9:30 PM</strong></li>
+            <li><span>Sunday</span> <strong>12:00 PM – 7:00 PM</strong></li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Find Us</h3>
+          <p class="address-text">
+            142 Water Street<br />
+            Pictou, NS B0K 1H0<br />
+            <em>(Across from the waterfront boardwalk)</em>
+          </p>
+          <a href="https://google.com" target="_blank" rel="noopener" class="text-link">Get Directions on Google Maps →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Harbourside Grill &amp; Takeout • Pictou County, Nova Scotia</p>
+    <p style="margin-top: 6px;">Demo website built by <a href="https://speedsites.github.io/speedsites/">SpeedSites</a></p>
+  </footer>
+
+</body>
+</html>
