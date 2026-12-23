@@ -33,6 +33,20 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Inline SVG Icon Alignment */
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .icon-lg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
     /* Top Demo Banner */
     .demo-banner {
       background-color: var(--banner-bg);
@@ -57,44 +71,42 @@
       color: #93c5fd;
     }
 
-    /* Layout Container */
+    /* Wider Layout Container */
     .container {
-      max-width: 740px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
     }
 
-    /* Rich Hero Section with Dark Overlay */
+    /* Rich Hero Section */
     header {
-      background: linear-gradient(rgba(20, 15, 12, 0.78), rgba(20, 15, 12, 0.84)),
-                  url('https://unsplash.com') center/cover no-repeat;
+      background: linear-gradient(135deg, #291512 0%, #170f0d 100%);
       color: #ffffff;
-      padding: 56px 0 48px;
+      padding: 58px 0 50px;
       text-align: center;
       border-bottom: 4px solid var(--gold);
     }
 
     .badge {
       display: inline-block;
-      background-color: rgba(217, 119, 6, 0.25);
+      background-color: rgba(217, 119, 6, 0.22);
       border: 1px solid #fbbf24;
       color: #fde68a;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 16px;
     }
 
     h1 {
-      font-size: 2.35rem;
+      font-size: 2.3rem;
       line-height: 1.15;
       font-weight: 800;
       margin-bottom: 12px;
       letter-spacing: -0.02em;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
     }
 
     .subtitle {
@@ -124,6 +136,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       flex: 1;
       padding: 14px 20px;
       border-radius: 10px;
@@ -131,7 +144,7 @@
       font-weight: 700;
       text-decoration: none;
       transition: transform 0.12s ease, background-color 0.15s ease;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .btn:active {
@@ -160,7 +173,8 @@
     .special-strip {
       background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
       border: 1px solid #fcd34d;
-      border-radius: 14px;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
       padding: 16px 20px;
       margin-top: 28px;
       display: flex;
@@ -169,9 +183,16 @@
       box-shadow: 0 2px 8px rgba(217, 119, 6, 0.08);
     }
 
-    .special-icon {
-      font-size: 1.75rem;
-      line-height: 1;
+    .special-icon-box {
+      background-color: #fde68a;
+      color: #92400e;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .special-text strong {
@@ -187,7 +208,7 @@
 
     /* Sections */
     section {
-      padding: 40px 0;
+      padding: 42px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -203,9 +224,7 @@
       font-size: 1.6rem;
       font-weight: 800;
       margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      letter-spacing: -0.01em;
     }
 
     .section-desc {
@@ -213,9 +232,9 @@
       font-size: 0.95rem;
     }
 
-    /* Menu Cards with Left Photo */
+    /* Menu Categories */
     .menu-category {
-      margin-bottom: 34px;
+      margin-bottom: 38px;
     }
 
     .menu-category:last-child {
@@ -223,105 +242,117 @@
     }
 
     .category-title {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 800;
       color: var(--primary);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
       padding-bottom: 8px;
       border-bottom: 2px solid #fecaca;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
-    .menu-list {
+    /* Stacked Left Text Box + Huge Right Photo Row */
+    .menu-row {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    .menu-item {
+    .menu-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .menu-text-box {
+      flex: 0 0 34%;
+      max-width: 34%;
       background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 12px;
       display: flex;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
-    .menu-item:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
-    }
-
-    .menu-photo {
-      width: 96px;
-      height: 96px;
-      border-radius: 10px;
-      object-fit: cover;
-      flex-shrink: 0;
-      background-color: #f5f5f4;
-    }
-
-    @media (min-width: 540px) {
-      .menu-photo {
-        width: 112px;
-        height: 112px;
+    @media (min-width: 680px) {
+      .menu-text-box {
+        flex: 0 0 28%;
+        max-width: 28%;
+        padding: 18px;
       }
-    }
-
-    .menu-details {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-
-    .item-name {
-      font-weight: 800;
-      font-size: 1.05rem;
-      line-height: 1.25;
     }
 
     .tag-popular {
       display: inline-block;
+      align-self: flex-start;
       background-color: var(--gold-bg);
       color: #92400e;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 800;
       text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 6px;
-      vertical-align: middle;
-      margin-left: 6px;
-      letter-spacing: 0.03em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+      letter-spacing: 0.04em;
+    }
+
+    .item-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    @media (min-width: 680px) {
+      .item-name {
+        font-size: 1.08rem;
+      }
     }
 
     .item-price {
+      display: inline-block;
+      align-self: flex-start;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 0.85rem;
       color: var(--primary);
       background-color: var(--accent);
-      padding: 3px 9px;
-      border-radius: 8px;
-      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
     }
 
     .item-desc {
       color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.4;
+      font-size: 0.78rem;
+      line-height: 1.38;
+    }
+
+    @media (min-width: 680px) {
+      .item-desc {
+        font-size: 0.86rem;
+      }
+    }
+
+    .menu-big-photo {
+      flex: 1;
+      width: 100%;
+      min-height: 175px;
+      max-height: 250px;
+      border-radius: 12px;
+      object-fit: cover;
+      background-color: #e7e5e4;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (min-width: 680px) {
+      .menu-big-photo {
+        min-height: 220px;
+        max-height: 280px;
+      }
     }
 
     /* Hours & Location Box */
@@ -343,16 +374,21 @@
       border-top: 4px solid var(--primary);
       border-radius: 14px;
       padding: 22px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
     .info-card h3 {
       font-size: 1.1rem;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 8px;
+      color: var(--text);
+    }
+
+    .info-card h3 svg {
+      color: var(--primary);
     }
 
     .hours-list {
@@ -375,13 +411,13 @@
       font-size: 0.95rem;
       color: var(--muted);
       margin-bottom: 16px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .map-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       background-color: #eff6ff;
       color: #1d4ed8;
       border: 1px solid #bfdbfe;
@@ -422,18 +458,24 @@
 
   <!-- Top Demo Banner -->
   <div class="demo-banner">
-    Sample Restaurant Website — Demo by <a href="https://github.io">SpeedSites</a>
+    Sample Restaurant Website — Demo by <a href="https://speedsites.github.io/speedsites/">SpeedSites</a>
   </div>
 
   <!-- Hero Section -->
   <header>
     <div class="container">
-      <span class="badge">🔥 Fresh Burgers • Seafood • Takeout</span>
+      <span class="badge">Fresh Burgers &bull; Seafood &bull; Takeout</span>
       <h1>Harbourside Grill &amp; Takeout</h1>
       <p class="subtitle">Hot, made-to-order East Coast comfort food in the heart of Pictou County. Call ahead for fast pickup.</p>
       <div class="cta-group">
-        <a href="tel:9025550148" class="btn btn-primary">📞 Call to Order (902) 555-0148</a>
-        <a href="#menu" class="btn btn-secondary">🍔 View Menu ↓</a>
+        <a href="tel:9025550148" class="btn btn-primary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call to Order (902) 555-0148
+        </a>
+        <a href="#menu" class="btn btn-secondary">
+          View Menu
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+        </a>
       </div>
     </div>
   </header>
@@ -442,97 +484,83 @@
 
     <!-- Daily Special Strip -->
     <div class="special-strip">
-      <div class="special-icon">🐟</div>
+      <div class="special-icon-box">
+        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
       <div class="special-text">
         <strong>Friday &amp; Saturday Haddock Special</strong>
-        <span>2-Piece Beer-Battered Haddock + Fries &amp; Coleslaw for $16.95 all weekend!</span>
+        <span>2-Piece Beer-Battered Haddock + Fries &amp; Coleslaw for $16.95 all weekend.</span>
       </div>
     </div>
 
     <!-- Menu Section -->
     <section id="menu">
       <div class="section-header">
-        <h2>🍽️ Takeout Menu</h2>
+        <h2>Takeout Menu</h2>
         <p class="section-desc">All burgers &amp; sandwiches come with hand-cut Nova Scotia fries.</p>
       </div>
 
       <div class="menu-category">
-        <div class="category-title">🍔 House Burgers &amp; Sandwiches</div>
-        <div class="menu-list">
+        <div class="category-title">House Burgers &amp; Sandwiches</div>
 
-          <div class="menu-item">
-            <img class="menu-photo" src="https://unsplash.com" alt="Double Smash Burger" />
-            <div class="menu-details">
-              <div class="item-top">
-                <div class="item-name">The Harbourside Smash <span class="tag-popular">Popular</span></div>
-                <div class="item-price">$16.50</div>
-              </div>
-              <div class="item-desc">Double local beef patties, aged cheddar, crispy bacon, pickles, and house burger sauce on toasted brioche.</div>
-            </div>
+        <div class="menu-row">
+          <div class="menu-text-box">
+            <span class="tag-popular">Popular</span>
+            <div class="item-name">The Harbourside Smash</div>
+            <div class="item-price">$16.50</div>
+            <div class="item-desc">Double local beef patties, aged cheddar, crispy bacon &amp; house sauce.</div>
           </div>
+          <img class="menu-big-photo" src="PASTE_FOOD_PHOTO_1_HERE" alt="Double Smash Burger" />
+        </div>
 
-          <div class="menu-item">
-            <img class="menu-photo" src="https://unsplash.com" alt="Crispy Chicken Sandwich" />
-            <div class="menu-details">
-              <div class="item-top">
-                <div class="item-name">Buttermilk Crispy Chicken</div>
-                <div class="item-price">$15.75</div>
-              </div>
-              <div class="item-desc">Hand-breaded chicken breast, creamy coleslaw, dill pickles, and honey mustard mayo on a warm bun.</div>
-            </div>
+        <div class="menu-row">
+          <div class="menu-text-box">
+            <div class="item-name">Buttermilk Crispy Chicken</div>
+            <div class="item-price">$15.75</div>
+            <div class="item-desc">Hand-breaded chicken breast, creamy slaw, pickles &amp; honey mustard.</div>
           </div>
+          <img class="menu-big-photo" src="PASTE_FOOD_PHOTO_2_HERE" alt="Crispy Chicken Sandwich" />
+        </div>
 
-          <div class="menu-item">
-            <img class="menu-photo" src="https://unsplash.com" alt="East Coast Donair" />
-            <div class="menu-details">
-              <div class="item-top">
-                <div class="item-name">East Coast Donair</div>
-                <div class="item-price">$13.50</div>
-              </div>
-              <div class="item-desc">Spiced beef shaved fresh off the spit, diced tomatoes, white onions, and sweet garlic sauce in warm pita.</div>
-            </div>
+        <div class="menu-row">
+          <div class="menu-text-box">
+            <div class="item-name">East Coast Donair</div>
+            <div class="item-price">$13.50</div>
+            <div class="item-desc">Fresh shaved spiced beef, diced tomato, onion &amp; sweet garlic sauce.</div>
           </div>
-
+          <img class="menu-big-photo" src="PASTE_FOOD_PHOTO_3_HERE" alt="East Coast Donair" />
         </div>
       </div>
 
       <div class="menu-category">
-        <div class="category-title">🦞 Seafood &amp; Local Favourites</div>
-        <div class="menu-list">
+        <div class="category-title">Seafood &amp; Local Favourites</div>
 
-          <div class="menu-item">
-            <img class="menu-photo" src="https://unsplash.com" alt="Fish and Chips" />
-            <div class="menu-details">
-              <div class="item-top">
-                <div class="item-name">2-Piece Beer-Battered Haddock <span class="tag-popular">Fan Favourite</span></div>
-                <div class="item-price">$18.95</div>
-              </div>
-              <div class="item-desc">Fresh Atlantic haddock fried golden brown, served with fries, house tartar sauce, and lemon wedge.</div>
-            </div>
+        <div class="menu-row">
+          <div class="menu-text-box">
+            <span class="tag-popular">Fan Favourite</span>
+            <div class="item-name">2-Piece Beer-Battered Haddock</div>
+            <div class="item-price">$18.95</div>
+            <div class="item-desc">Fresh Atlantic haddock fried golden brown with fries &amp; house tartar.</div>
           </div>
+          <img class="menu-big-photo" src="PASTE_FOOD_PHOTO_4_HERE" alt="Fish and Chips" />
+        </div>
 
-          <div class="menu-item">
-            <img class="menu-photo" src="https://unsplash.com" alt="Pepperoni Pizza" />
-            <div class="menu-details">
-              <div class="item-top">
-                <div class="item-name">Pictou County Style Pizza (12")</div>
-                <div class="item-price">$19.50</div>
-              </div>
-              <div class="item-desc">Classic brown sauce, brothers pepperoni, fresh mushrooms, and thick melted mozzarella cheese.</div>
-            </div>
+        <div class="menu-row">
+          <div class="menu-text-box">
+            <div class="item-name">Pictou County Style Pizza (12")</div>
+            <div class="item-price">$19.50</div>
+            <div class="item-desc">Classic brown sauce, brothers pepperoni, mushrooms &amp; thick mozzarella.</div>
           </div>
+          <img class="menu-big-photo" src="PASTE_FOOD_PHOTO_5_HERE" alt="Pepperoni Pizza" />
+        </div>
 
-          <div class="menu-item">
-            <img class="menu-photo" src="https://unsplash.com" alt="Loaded Poutine" />
-            <div class="menu-details">
-              <div class="item-top">
-                <div class="item-name">Loaded Gravy &amp; Curd Poutine</div>
-                <div class="item-price">$11.25</div>
-              </div>
-              <div class="item-desc">Hand-cut island fries topped with squeaky cheese curds and rich house-made roast beef gravy.</div>
-            </div>
+        <div class="menu-row">
+          <div class="menu-text-box">
+            <div class="item-name">Loaded Gravy &amp; Curd Poutine</div>
+            <div class="item-price">$11.25</div>
+            <div class="item-desc">Hand-cut island fries, squeaky cheese curds &amp; house roast beef gravy.</div>
           </div>
-
+          <img class="menu-big-photo" src="PASTE_FOOD_PHOTO_6_HERE" alt="Loaded Poutine" />
         </div>
       </div>
     </section>
@@ -540,13 +568,16 @@
     <!-- Hours & Location Section -->
     <section id="location">
       <div class="section-header">
-        <h2>📍 Hours &amp; Location</h2>
+        <h2>Hours &amp; Location</h2>
         <p class="section-desc">Cozy dine-in booths available or grab quick curbside pickup.</p>
       </div>
 
       <div class="info-grid">
         <div class="info-card">
-          <h3>🕒 Opening Hours</h3>
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Opening Hours
+          </h3>
           <ul class="hours-list">
             <li><span>Mon – Tue</span> <strong>Closed</strong></li>
             <li><span>Wed – Thu</span> <strong>11:30 AM – 8:00 PM</strong></li>
@@ -556,14 +587,20 @@
         </div>
 
         <div class="info-card">
-          <h3>🧭 Find Us</h3>
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Find Us
+          </h3>
           <p class="address-text">
             <strong>Harbourside Grill &amp; Takeout</strong><br />
             142 Water Street<br />
             Pictou, NS B0K 1H0<br />
             <em>(Across from the waterfront boardwalk)</em>
           </p>
-          <a href="https://maps.app.goo.gl/BaiqTZmn2jYA8kXL7?g_st=ac" target="_blank" rel="noopener" class="map-btn">🗺️ Open in Google Maps →</a>
+          <a href="https://maps.app.goo.gl/BaiqTZmn2jYA8kXL7?g_st=ac" target="_blank" rel="noopener" class="map-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+            Open in Google Maps
+          </a>
         </div>
       </div>
     </section>
@@ -572,8 +609,8 @@
 
   <!-- Footer -->
   <footer>
-    <p>© 2026 Harbourside Grill &amp; Takeout • Pictou County, Nova Scotia</p>
-    <p style="margin-top: 8px;">Demo website built by <a href="https://github.io">SpeedSites</a></p>
+    <p>&copy; 2026 Harbourside Grill &amp; Takeout &bull; Pictou County, Nova Scotia</p>
+    <p style="margin-top: 8px;">Demo website built by <a href="https://speedsites.github.io/speedsites/">SpeedSites</a></p>
   </footer>
 
 </body>
